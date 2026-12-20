@@ -19,6 +19,7 @@ import (
 	"github.com/messagebird/sachet/provider/cm"
 	"github.com/messagebird/sachet/provider/esendex"
 	"github.com/messagebird/sachet/provider/exotel"
+	"github.com/messagebird/sachet/provider/farazsms"
 	"github.com/messagebird/sachet/provider/freemobile"
 	"github.com/messagebird/sachet/provider/ghasedak"
 	"github.com/messagebird/sachet/provider/infobip"
@@ -150,6 +151,8 @@ func providerByName(name string) (sachet.Provider, error) {
 		return textmagic.NewTextMagic(config.Providers.TextMagic), nil
 	case "melipayamak":
 		return melipayamak.NewMelipayamak(config.Providers.Melipayamak), nil
+	case "farazsms":
+		return farazsms.NewFarazSMS(config.Providers.FarazSMS), nil
 	}
 
 	return nil, fmt.Errorf("%s: Unknown provider", name)

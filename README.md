@@ -87,6 +87,37 @@ notifications.tmpl:
 {{ template "telegram_message" . }}{{ end }}
 ```
 
+## Providers
+
+Sachet selects an SMS gateway from the `provider` field on each receiver. Provider credentials live under `providers` in the configuration file. See [`examples/config.yaml`](examples/config.yaml) for a full sample.
+
+### Faraz SMS (`farazsms`)
+
+Faraz SMS uses the official web service at `https://api.iranpayamak.com`. Authenticate with an access key sent as the `Api-Key` HTTP header. Create the key in the Faraz SMS panel.
+
+```yaml
+providers:
+  farazsms:
+    api_key: 'FARAZSMS_API_KEY'
+    # Optional. Defaults to https://api.iranpayamak.com
+    # base_url: 'https://api.iranpayamak.com'
+    # Used when the receiver has no `from` value.
+    line_number: '90008361'
+    # english or persian. Defaults to english.
+    number_format: 'english'
+
+receivers:
+  - name: 'team-sms'
+    provider: 'farazsms'
+    from: '90008361'
+    to:
+      - '09123456789'
+```
+
+The sender line is taken from the receiver `from` field, falling back to `providers.farazsms.line_number`. Recipients should be Iranian mobile numbers in `09xxxxxxxxx` form.
+
+Official API reference: [https://docs.farazsms.com](https://docs.farazsms.com) and [https://panel.iranpayamak.com/web-service-llms.txt](https://panel.iranpayamak.com/web-service-llms.txt).
+
 ## License
 
 Sachet is licensed under [The BSD 2-Clause License](http://opensource.org/licenses/BSD-2-Clause). Copyright (c) 2016, MessageBird
