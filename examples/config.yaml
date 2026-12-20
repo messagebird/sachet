@@ -108,6 +108,11 @@ providers:
     username: '###'
     password: '###'
     endpoint: 'https://rest.payamak-panel.com/api/SendSMS/SendSMS'
+  farazsms:
+    api_key: 'FARAZSMS_API_KEY'
+    # base_url: 'https://api.iranpayamak.com'
+    line_number: '90008361'
+    number_format: 'english'
 
 templates:
   - telegram.tmpl
@@ -161,3 +166,9 @@ receivers:
     to:
       - '09123456789'
     from: '50004000000000'
+  - name: 'farazsms'
+    provider: 'farazsms'
+    from: '90008361'
+    to:
+      - '09123456789'
+      - '09129876543'
